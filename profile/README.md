@@ -21,8 +21,8 @@ Every channel follows the same path. A channel only goes live after it passes ev
 ```mermaid
 flowchart LR
   subgraph S["1 · Shared code"]
-    core["video-core<br/>render · voice · QA"]
-    style["style-*<br/>visual styles"]
+    vcore["video-core<br/>render · voice · QA"]
+    styles["style-*<br/>visual styles"]
     act["video-actions<br/>secure CI runner"]
   end
   subgraph C["2 · One repo per channel"]
@@ -37,7 +37,7 @@ flowchart LR
   subgraph W["5 · Watch"]
     ci["Creator Intelligence<br/>audits · pipelines · buffer"]
   end
-  core --> ch; style --> ch; act --> ch
+  vcore --> ch; styles --> ch; act --> ch
   ch --> g1
   g5 --> yt & ig & fb
   yt & ig & fb --> ci
